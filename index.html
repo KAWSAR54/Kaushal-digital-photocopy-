@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লগইন - কাউসার ডিজিটাল</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* মডার্ন আইটি এজেন্সি থিম */
+        :root {
+            --primary-color: #2563eb; /* মডার্ন ব্লু */
+            --primary-hover: #1d4ed8;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-color: #e5e7eb;
+            --input-bg: #f9fafb;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            /* একটি সুন্দর মডার্ন গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড */
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* প্রফেশনাল লগইন কার্ড */
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* লোগো এবং হেডার */
+        .brand-header { text-align: center; margin-bottom: 30px; }
+        .brand-icon { 
+            width: 60px; height: 60px; 
+            background: rgba(37, 99, 235, 0.1); 
+            color: var(--primary-color);
+            border-radius: 16px;
+            display: inline-flex; justify-content: center; align-items: center;
+            font-size: 28px; margin-bottom: 15px;
+        }
+        .brand-header h2 { margin: 0; font-size: 24px; font-weight: 700; color: var(--text-dark); letter-spacing: -0.5px; }
+        .brand-header p { margin: 5px 0 0 0; font-size: 14px; color: var(--text-light); }
+
+        /* মডার্ন ট্যাব (Pill Shape) */
+        .tab-container {
+            display: flex;
+            background: var(--input-bg);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .tab-btn {
+            flex: 1; padding: 10px; border: none; background: transparent;
+            color: var(--text-light); font-size: 15px; font-weight: 600;
+            border-radius: 50px; cursor: pointer; transition: all 0.3s ease;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .tab-btn.active {
+            background: #fff; color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ফর্ম এরিয়া */
+        .form-section { animation: fadeIn 0.4s ease-in-out; }
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-group label { display: block; font-size: 13px; color: var(--text-dark); margin-bottom: 8px; font-weight: 600; }
+        
+        .input-wrapper { position: relative; }
+        .input-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 16px; }
+        
+        .input-box {
+            width: 100%; padding: 14px 15px 14px 45px;
+            border-radius: 12px; border: 1px solid var(--border-color);
+            background: var(--input-bg); color: var(--text-dark);
+            font-size: 15px; box-sizing: border-box; outline: none;
+            transition: all 0.3s ease; font-family: 'Hind Siliguri', sans-serif;
+        }
+        .input-box:focus { border-color: var(--primary-color); background: #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+        .input-box::placeholder { color: #9ca3af; }
+
+        /* পাসওয়ার্ড ভুলে গেলে */
+        .flex-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .remember-me { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-light); cursor: pointer; }
+        .forgot-link { color: var(--primary-color); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; transition: 0.2s; }
+        .forgot-link:hover { text-decoration: underline; }
+
+        /* বাটন */
+        .btn-submit {
+            width: 100%; padding: 15px; border: none; border-radius: 12px;
+            background: var(--primary-color); color: #fff;
+            font-size: 16px; font-weight: 700; cursor: pointer;
+            transition: all 0.3s ease; font-family: 'Hind Siliguri', sans-serif;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .btn-submit:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3); }
+        .btn-submit:active { transform: translateY(0); }
+        
+        .btn-admin { background: #111827; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2); }
+        .btn-admin:hover { background: #000; box-shadow: 0 6px 15px rgba(17, 24, 39, 0.3); }
+
+        /* রিকভারি স্ক্রিন */
+        #recovery-area { display: none; animation: fadeIn 0.4s ease-in-out; text-align: center; }
+        .back-btn { background: transparent; border: none; color: var(--text-light); font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 25px; font-weight: 600; font-family: 'Hind Siliguri', sans-serif; transition: 0.2s; }
+        .back-btn:hover { color: var(--text-dark); }
+        
+        .alert-box { padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 500; margin-top: 15px; display: none; text-align: center; }
+        .alert-error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+        .alert-success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    
+    <div class="brand-header">
+        <div class="brand-icon"><i class="fas fa-layer-group"></i></div>
+        <h2>কাউসার ডিজিটাল</h2>
+        <p>নিরাপদ ও স্মার্ট বাকির খাতা প্যানেল</p>
+    </div>
+
+    <div id="main-login-area">
+        <div class="tab-container">
+            <button class="tab-btn active" id="tab-customer" onclick="switchTab('customer')">কাস্টমার লগইন</button>
+            <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">অ্যাডমিন লগইন</button>
+        </div>
+
+        <div id="customer-form" class="form-section">
+            <div class="input-group">
+                <label>আপনার ফোন নম্বর</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone-alt"></i>
+                    <input type="text" id="custPhone" class="input-box" placeholder="017XXXXXXXX">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>সিকিউরিটি পিন</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="custPin" class="input-box" placeholder="৪ ডিজিটের পিন">
+                </div>
+            </div>
+            
+            <div class="flex-between">
+                <label class="remember-me">
+                    <input type="checkbox"> মনে রাখুন
+                </label>
+                <a class="forgot-link" onclick="showRecovery('customer')">পিন ভুলে গেছেন?</a>
+            </div>
+
+            <button class="btn-submit" onclick="loginCustomer()">লগইন করুন <i class="fas fa-arrow-right"></i></button>
+            <div id="custError" class="alert-box alert-error">নম্বর বা পিন ভুল হয়েছে!</div>
+        </div>
+
+        <div id="admin-form" class="form-section" style="display: none;">
+            <div class="input-group">
+                <label>অ্যাডমিন আইডি</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user-shield"></i>
+                    <input type="text" id="adminId" class="input-box" placeholder="আপনার আইডি দিন">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>পাসওয়ার্ড</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="adminPass" class="input-box" placeholder="আপনার পাসওয়ার্ড দিন">
+                </div>
+            </div>
+            
+            <div class="flex-between">
+                <label class="remember-me">
+                    <input type="checkbox"> মনে রাখুন
+                </label>
+                <a class="forgot-link" onclick="showRecovery('admin')">পাসওয়ার্ড ভুলে গেছেন?</a>
+            </div>
+
+            <button class="btn-submit btn-admin" onclick="loginAdmin()">প্যানেলে প্রবেশ করুন <i class="fas fa-sign-in-alt"></i></button>
+            <div id="adminError" class="alert-box alert-error">আইডি বা পাসওয়ার্ড ভুল হয়েছে!</div>
+        </div>
+    </div>
+
+    <div id="recovery-area">
+        <div style="text-align: left;">
+            <button class="back-btn" onclick="hideRecovery()"><i class="fas fa-arrow-left"></i> ফিরে যান</button>
+        </div>
+        
+        <div class="brand-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border-radius: 50%; width: 70px; height: 70px; font-size: 30px;">
+            <i class="fas fa-unlock-alt"></i>
+        </div>
+        
+        <h3 style="margin: 0 0 10px 0; color: var(--text-dark); font-size: 20px;">অ্যাকাউন্ট রিকভারি</h3>
+        <p id="recovery-text" style="font-size: 14px; color: var(--text-light); margin-bottom: 25px; line-height: 1.5;">আপনার রেজিস্টার্ড ফোন নম্বর দিন। আমরা আপনার নাম্বারে নতুন পিন পাঠিয়ে দিব।</p>
+        
+        <div class="input-group" style="text-align: left;">
+            <label>আপনার ফোন নম্বর</label>
+            <div class="input-wrapper">
+                <i class="fas fa-phone-alt"></i>
+                <input type="text" id="recoveryPhone" class="input-box" placeholder="নম্বরটি লিখুন">
+            </div>
+        </div>
+        
+        <button class="btn-submit" onclick="sendRecoveryCode()">রিকভারি কোড পাঠান <i class="fas fa-paper-plane"></i></button>
+        
+        <div id="recSuccess" class="alert-box alert-success">রিকোয়েস্ট সফল হয়েছে! মেসেজ চেক করুন।</div>
+        <div id="recError" class="alert-box alert-error">দয়া করে সঠিক নম্বর দিন!</div>
+    </div>
+
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB7ND_MgOmN-vdvHE_l-jQHDj7A9a_fH6M",
+        authDomain: "kawsar-digital-photocopy.firebaseapp.com",
+        projectId: "kawsar-digital-photocopy",
+        storageBucket: "kawsar-digital-photocopy.firebasestorage.app",
+        messagingSenderId: "79237624447",
+        appId: "1:79237624447:web:255e9dcb93da4474d7854a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.switchTab = function(tabName) {
+        document.getElementById('tab-customer').classList.remove('active');
+        document.getElementById('tab-admin').classList.remove('active');
+        document.getElementById('tab-' + tabName).classList.add('active');
+
+        if(tabName === 'customer') {
+            document.getElementById('customer-form').style.display = 'block';
+            document.getElementById('admin-form').style.display = 'none';
+        } else {
+            document.getElementById('customer-form').style.display = 'none';
+            document.getElementById('admin-form').style.display = 'block';
+        }
+        
+        document.getElementById('custError').style.display = 'none';
+        document.getElementById('adminError').style.display = 'none';
+    };
+
+    window.loginCustomer = async function() {
+        let phone = document.getElementById('custPhone').value;
+        let pin = document.getElementById('custPin').value;
+        let errorMsg = document.getElementById('custError');
+
+        if(!phone || !pin) {
+            errorMsg.innerText = "নম্বর এবং পিন দিতে হবে!";
+            errorMsg.style.display = "block";
+            return;
+        }
+
+        try {
+            const docRef = doc(db, "customers", phone);
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists() && docSnap.data().pin === pin) {
+                errorMsg.style.display = "none";
+                alert("লগইন সফল! ড্যাশবোর্ডে প্রবেশ করছে...");
+                // window.location.href = "customer_dashboard.html";
+            } else {
+                errorMsg.innerText = "ফোন নম্বর বা পিন ভুল হয়েছে!";
+                errorMsg.style.display = "block";
+            }
+        } catch (error) {
+            errorMsg.innerText = "সার্ভার সমস্যা! ডাটাবেস চেক করুন।";
+            errorMsg.style.display = "block";
+        }
+    };
+
+    window.loginAdmin = function() {
+        let adminId = document.getElementById('adminId').value;
+        let adminPass = document.getElementById('adminPass').value;
+        let errorMsg = document.getElementById('adminError');
+
+        if(adminId === "admin" && adminPass === "123456") {
+            errorMsg.style.display = "none";
+            alert("অ্যাডমিন লগইন সফল!");
+            // window.location.href = "admin_dashboard.html";
+        } else {
+            errorMsg.innerText = "অ্যাডমিন আইডি বা পাসওয়ার্ড ভুল হয়েছে!";
+            errorMsg.style.display = "block";
+        }
+    };
+
+    window.showRecovery = function(type) {
+        document.getElementById('main-login-area').style.display = 'none';
+        document.getElementById('recovery-area').style.display = 'block';
+        
+        let text = document.getElementById('recovery-text');
+        if(type === 'customer') {
+            text.innerText = "আপনার রেজিস্টার্ড ফোন নম্বর দিন। আপনার নাম্বারে নতুন পিন পাঠিয়ে দেওয়া হবে।";
+        } else {
+            text.innerText = "অ্যাডমিন রিকভারি নম্বর দিন। সিস্টেম ভেরিফিকেশনের পর পাসওয়ার্ড রিসেট লিংক পাবেন।";
+        }
+        
+        document.getElementById('recSuccess').style.display = 'none';
+        document.getElementById('recError').style.display = 'none';
+    };
+
+    window.hideRecovery = function() {
+        document.getElementById('recovery-area').style.display = 'none';
+        document.getElementById('main-login-area').style.display = 'block';
+    };
+
+    window.sendRecoveryCode = function() {
+        let phone = document.getElementById('recoveryPhone').value;
+        let success = document.getElementById('recSuccess');
+        let error = document.getElementById('recError');
+
+        if(phone.length >= 11) {
+            error.style.display = 'none';
+            success.style.display = 'block';
+            setTimeout(() => { hideRecovery(); }, 3000);
+        } else {
+            success.style.display = 'none';
+            error.style.display = 'block';
+        }
+    };
+</script>
+
+</body>
+</html>
